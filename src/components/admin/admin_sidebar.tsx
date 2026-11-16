@@ -10,6 +10,7 @@ import {
     Calculator,
     Trophy,
     LogOut,
+    UserRound,
 } from "lucide-react";
 
 const menus = [
@@ -42,6 +43,11 @@ const menus = [
         label: "Hasil Ranking",
         href: "/admin/ranking",
         icon: Trophy,
+    },
+    {
+        label: "Profil",
+        href: "/admin/profil",
+        icon: UserRound,
     },
 ];
 

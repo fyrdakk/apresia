@@ -9,6 +9,7 @@ import {
   FileText,
   Trophy,
   LogOut,
+  UserRound,
 } from "lucide-react";
 
 const menus = [
@@ -36,6 +37,11 @@ const menus = [
     label: "Pengumuman",
     href: "/mahasiswa/pengumuman",
     icon: Trophy,
+  },
+  {
+    label: "Profil",
+    href: "/mahasiswa/profil",
+    icon: UserRound,
   },
 ];
 

@@ -17,8 +17,10 @@ import {
   Menu,
   Trophy,
   Users,
+  UserRound,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+
 
 const menus = {
   admin: [
@@ -28,6 +30,7 @@ const menus = {
     ["Verifikasi Bukti", "/admin/verifikasi_bukti", FileCheck],
     ["Perhitungan SAW", "/admin/perhitungan_saw", Calculator],
     ["Hasil Ranking", "/admin/ranking", Trophy],
+    ["Profil", "/admin/profil", UserRound],
   ],
   mahasiswa: [
     ["Dashboard", "/mahasiswa", LayoutDashboard],
@@ -35,6 +38,7 @@ const menus = {
     ["Portofolio Prestasi", "/mahasiswa/portofolio_prestasi", Trophy],
     ["Dokumen Bukti", "/mahasiswa/dokumen", FolderOpen],
     ["Pengumuman", "/mahasiswa/pengumuman", Megaphone],
+    ["Profil", "/mahasiswa/profil", UserRound],
   ],
 } as const;
 
@@ -87,6 +91,7 @@ type PortalShellProps = {
 export default function PortalShell({ role, children }: PortalShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+
   const desktop = useSyncExternalStore(
     subscribeDesktop,
     getDesktopSnapshot,
@@ -102,7 +107,13 @@ export default function PortalShell({ role, children }: PortalShellProps) {
   const home = `/${role}`;
   const portal = role === "admin" ? "Portal Penilaian" : "Portal Mahasiswa";
   const pages = menus[role];
-  const activePage = pages.find(([, href]) => pathname === href)?.[0];
+
+  const activePage = pages.find(
+    ([, href]) =>
+      pathname === href ||
+      (href !== home && pathname.startsWith(`${href}/`)),
+  )?.[0];
+
   const action = pageActions[pathname];
 
   function setExpanded(open: boolean) {
@@ -169,7 +180,12 @@ export default function PortalShell({ role, children }: PortalShellProps) {
           </button>
 
           <Link href={home}>
-            <Image src="/img/logo.png" alt="" width={46} height={46} />
+            <Image
+              src="/img/logo.png"
+              alt=""
+              width={46}
+              height={46}
+            />
             <span>
               <strong>APRESIA</strong>
               <small>Apresiasi Prestasi Mahasiswa</small>
@@ -188,19 +204,25 @@ export default function PortalShell({ role, children }: PortalShellProps) {
         </p>
 
         <nav aria-label={portal}>
-          {pages.map(([label, href, Icon]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              onClick={() => {
-                if (!desktop) setExpanded(false);
-              }}
-            >
-              <Icon size={19} aria-hidden="true" />
-              <span>{label}</span>
-            </Link>
-          ))}
+          {pages.map(([label, href, Icon]) => {
+            const active =
+              pathname === href ||
+              (href !== home && pathname.startsWith(`${href}/`));
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => {
+                  if (!desktop) setExpanded(false);
+                }}
+              >
+                <Icon size={19} aria-hidden="true" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         <button
@@ -223,6 +245,7 @@ export default function PortalShell({ role, children }: PortalShellProps) {
       <div className="portal-body">
         <header className="portal-topbar">
           <Link href={home}>{portal}</Link>
+
           {activePage && (
             <>
               <ChevronRight size={15} aria-hidden="true" />
