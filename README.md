@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="public/img/logo.png" alt="Logo APRESIA" width="120" />
 
@@ -20,6 +20,7 @@ menggunakan metode *Simple Additive Weighting* (SAW)
 ## Daftar Isi
 
 - [Tentang Projek](#tentang-projek)
+- [Tim Pengembang dan Pembagian Tugas](#tim-pengembang-dan-pembagian-tugas)
 - [Fitur Utama](#fitur-utama)
 - [Teknologi yang Digunakan](#teknologi-yang-digunakan)
 - [Alur Sistem](#alur-sistem)
@@ -38,14 +39,30 @@ menggunakan metode *Simple Additive Weighting* (SAW)
 
 ## Tentang Projek
 
-**APRESIA** adalah aplikasi web yang membantu panitia atau administrator menentukan penerima penghargaan mahasiswa secara objektif dan transparan. Sistem ini menggabungkan:
+**APRESIA** adalah website web yang membantu panitia atau administrator menentukan penerima penghargaan mahasiswa secara objektif dan transparan. Sistem ini menggabungkan:
 
 - pendataan **akademik**, **portofolio**, dan **dokumen bukti** oleh mahasiswa,
 - **verifikasi bukti** oleh administrator,
 - **perhitungan peringkat** dengan metode **Simple Additive Weighting (SAW)**, dan
 - **publikasi hasil** kepada mahasiswa, dilengkapi penjelasan hasil berbasis AI.
 
-Aplikasi memiliki dua peran pengguna: **Administrator** dan **Mahasiswa**. Setiap peran memiliki portal dan menu tersendiri.
+website memiliki dua peran pengguna: **Administrator** dan **Mahasiswa**. Setiap peran memiliki portal dan menu tersendiri.
+
+---
+
+## Tim Pengembang dan Pembagian Tugas
+
+Pengembangan website **APRESIA** dikerjakan secara kolaboratif oleh tiga anggota tim dengan pembagian tanggung jawab berdasarkan bidang masing-masing. Setiap anggota memiliki peran dalam proses perancangan, implementasi, dokumentasi, hingga pengujian sistem.
+
+| No. | Nama Anggota | Peran | Tanggung Jawab |
+| --- | --- | --- | --- |
+| 1. | **Firda Nabilah** | Backend Developer & Team Coordinator | Bertanggung jawab dalam pengembangan backend, pengelolaan database, integrasi Supabase, implementasi logika sistem, serta penerapan metode SAW untuk proses perhitungan dan pemeringkatan mahasiswa. Selain itu, bertugas mengoordinasikan tim, membagi pekerjaan, memantau progres pengembangan, dan memastikan setiap bagian sistem dapat terintegrasi dengan baik. |
+| 2. | **Muhammad Yuhda Umama** | UI/UX Designer & Frontend Developer | Bertanggung jawab dalam perancangan antarmuka pengguna (UI/UX) dan pengembangan frontend website. Meliputi pembuatan layout, komponen antarmuka, navigasi, halaman administrator dan mahasiswa, serta implementasi desain ke dalam kode program menggunakan Next.js, React, dan Tailwind CSS. |
+| 3. | **Fransiskus Jul Rikar Gea** | Documentation & Testing | Bertanggung jawab dalam penyusunan dokumentasi proyek, termasuk README.md, penjelasan fitur, struktur proyek, dan petunjuk penggunaan sistem. Selain itu, melakukan pengujian terhadap fitur dan alur sistem, mengidentifikasi kesalahan (*bug*), serta membantu memastikan sistem berjalan sesuai dengan kebutuhan yang telah ditentukan. |
+
+**Kolaborasi Tim**
+
+Seluruh anggota tim turut berkontribusi dalam proses pengembangan APRESIA melalui diskusi, koordinasi, evaluasi, dan penyelesaian kendala. Pembagian tugas dilakukan berdasarkan tanggung jawab masing-masing dengan tujuan menghasilkan website yang fungsional, terstruktur, dan sesuai dengan tujuan proyek.
 
 ---
 
@@ -154,7 +171,6 @@ penilaian, bukan sebagai sumber angka bobot. Dengan demikian, bobot tersebut
 merupakan rancangan pembobotan APRESIA hasil adaptasi dan normalisasi nilai
 prioritas Candra et al. (2015), bukan bobot resmi Pilmapres.
 
-
 | Kode | Kriteria | Sumber Nilai |
 | --- | --- | --- |
 | C1 | IPK | Diambil otomatis dari **Data Akademik** mahasiswa |
@@ -207,7 +223,7 @@ Hanya mahasiswa dengan penilaian **tervalidasi** yang ikut diperingkat.
 apresia/
 ├── public/
 │   └── img/
-│       └── logo.png                    # Logo aplikasi
+│       └── logo.png                    # Logo website
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx                  # Root layout (metadata, lang="id")
@@ -252,7 +268,7 @@ apresia/
 
 ## Struktur Database dan Storage
 
-Aplikasi menggunakan layanan Supabase. Berdasarkan kode program, berikut tabel dan storage yang **harus tersedia** di projek Supabase Anda.
+website menggunakan layanan Supabase. Berdasarkan kode program, berikut tabel dan storage yang **harus tersedia** di projek Supabase Anda.
 
 ### Tabel
 
@@ -441,7 +457,7 @@ Cara paling mudah adalah memakai [Vercel](https://vercel.com):
 3. Tambahkan seluruh [variabel lingkungan](#variabel-lingkungan) pada pengaturan projek.
 4. Deploy.
 
-Pastikan URL aplikasi hasil deployment juga sudah didaftarkan pada pengaturan **Authentication → URL Configuration** di Supabase.
+Pastikan URL website hasil deployment juga sudah didaftarkan pada pengaturan **Authentication → URL Configuration** di Supabase.
 
 ---
 
@@ -468,5 +484,5 @@ Projek ini dibuat untuk keperluan akademik mata kuliah Sistem Pendukung Keputusa
    Berprestasi Program Sarjana Tahun 2026*.
 
 **Repository:** https://github.com/fyrdakk/apresia
-**Link Website:** https://apresia.my.id/
 
+**Link Website:** https://apresia.my.id/
